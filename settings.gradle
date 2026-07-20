@@ -5,7 +5,5 @@ if (file(gatorLibDir).isDirectory()) {
     includeBuild(gatorLibDir)
 }
 
-['gator-lib-i18', 'gator-lib-io'].each { name ->
-    def dir = file("../$name")
-    if (dir.isDirectory()) { includeBuild(dir) }
-}
+def gatorI18Dir = file('../gator-lib-i18')
+if (gatorI18Dir.isDirectory()) { includeBuild(gatorI18Dir) }

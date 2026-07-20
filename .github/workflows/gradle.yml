@@ -9,10 +9,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: gator-lib-web-gui
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/gator-lib
+          path: gator-lib
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/gator-lib-utils
+          path: gator-lib-utils
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/gator-lib-i18
+          path: gator-lib-i18
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
           cache: gradle
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew check
+      - run: ./gator-lib-web-gui/gradlew -p gator-lib-web-gui check
