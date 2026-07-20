@@ -27,7 +27,6 @@ dependencies {
     api 'gator.lib:gator-lib:1.0.0-SNAPSHOT'
     api 'com.google.code.gson:gson:2.11.0'
     runtimeOnly 'gator.lib:gator-lib-i18:1.0.0-SNAPSHOT'
-    testImplementation 'gator.lib:gator-lib-io:1.0.0-SNAPSHOT'
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
