@@ -1,0 +1,47 @@
+plugins {
+    id 'java-library'
+}
+
+group = 'gator.lib'
+version = '1.0.0-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    withSourcesJar()
+}
+
+sourceSets.main.java.srcDir 'src'
+sourceSets.test.java.srcDir 'test'
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    api 'gator.lib:gator-lib:1.0.0-SNAPSHOT'
+    api 'com.google.code.gson:gson:2.11.0'
+    runtimeOnly 'gator.lib:gator-lib-i18:1.0.0-SNAPSHOT'
+    testImplementation 'gator.lib:gator-lib-io:1.0.0-SNAPSHOT'
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('jar') {
+    archiveFileName = 'gator-lib-web-gui.jar'
+    destinationDirectory = file('dist')
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+tasks.named('clean') {
+    delete 'dist'
+}

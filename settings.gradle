@@ -1,0 +1,11 @@
+rootProject.name = 'gator-lib-web-gui'
+
+def gatorLibDir = providers.gradleProperty('gatorLibDir').getOrElse('../gator-lib')
+if (file(gatorLibDir).isDirectory()) {
+    includeBuild(gatorLibDir)
+}
+
+['gator-lib-i18', 'gator-lib-io'].each { name ->
+    def dir = file("../$name")
+    if (dir.isDirectory()) { includeBuild(dir) }
+}

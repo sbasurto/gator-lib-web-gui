@@ -1,0 +1,38 @@
+/*
+ * Copyright (C) 2020 Sergio Basurto Juárez
+ *
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package gator.lib.web.gui.test;
+
+import com.google.gson.Gson;
+import gator.lib.web.gui.GatorAppButton;
+import gator.lib.web.gui.data.GatorScreenData;
+
+/**
+ *
+ * @author <a href="mailto:sbasurto@soft-gator.com">Sergio Basurto Juárez</a>
+ */
+public class TestGatorAppButton {
+        public static void main(String args[]) {                
+                Gson gson = new Gson();
+                String json = "{\"id\":\"salida_detalle\",\"titulo\":{\"text\":\"Picking Order\",\"columnLength\":\"6\",\"id\":\"salidaDetalleTitulo\"}, \"estado\":\"estado_estado\",\"headerElements\":[{\"id\":\"snAdmonSurtDoctoSalEncId\",\"placeHolder\":\"System filled\",\"readOnly\":\"true\", \"type\":\"text\",\"value\":\"salida_enc_id\",\"label\":\"Document Id\"},{\"id\":\"snDoctoSalReference\",\"placeHolder\":\"Reference\",\"type\":\"text\",\"value\":\"salida_enc_referencia\",\"regExp\":\"\\\\d\\\\W\\\\w\",\"flags\":\"gi\",\"label\":\"Reference\"},{\"id\":\"snDoctoSalDate\",\"placeHolder\":\"System filled\",\"type\":\"text\",\"value\":\"salida_enc_fecha\",\"readOnly\":true,\"label\":\"Date\"},{\"id\":\"srAdmonSurtType\",\"placeHolder\":\"Picking Kind\",\"type\":\"textgroup\",\"value\":\"tipo_surt_nombre\",\"actions\":[{\"onkeyup\":\"if(isEnter(event)){choose(''srAdmonSurtType'',''snAdmonTipoSurtId,srAdmonSurtType'',''choose_tipo_surtido.jsp'',''0'');}\"}], \"btnActions\":[{\"onclick\":\"choose(''srAdmonSurtType'',''snAdmonTipoSurtId,srAdmonSurtType'',''choose_tipo_surtido.jsp'',''0'');\"}],\"label\":\"Picking Kind\"},{\"id\":\"cnExtras\",\"type\":\"checkboxswitch\",\"value\":\"1\",\"actions\":[{\"onchange\":\"showHides(this,''extraData'', true);\"}],\"label\":\"Extra information\"},{\"id\":\"cnDrivenPicking\",\"type\":\"checkboxswitch\",\"value\":\"1\",\"actions\":[{\"onchange\":\"showHides(this,''drivenPickingData'', true);\"}],\"label\":\"Driven Picking\"}],\"mainElements\":[{\"id\":\"srAdmonSurtCliente\",\"placeHolder\":\"Enter hint to search for customer\",\"type\":\"textgroup\",\"value\":\"cliente_nombre\",\"regExp\":\"a-z0-9\\\\u00E0-\\\\u00FC\\\\-\\\\., &amp;\",\"flags\":\"gi\",\"actions\":[{\"onkeyup\":\"if(isEnter(event)){choose(''srAdmonSurtCliente'',''snAdmonSurtClienteId,srAdmonSurtCliente,srAdmonSurtDestinoId,srAdmonSurtDestino'',''choose_cliente.jsp'');}\"}],\"btnActions\": [{\"onclick\":\"choose(''srAdmonSurtCliente'',''snAdmonSurtClienteId,srAdmonSurtCliente,srAdmonSurtDestinoId,srAdmonSurtDestino'',''choose_cliente.jsp'')\"}],\"label\":\"Customer\"},{\"id\":\"srAdmonSurtDestino\",\"placeHolder\":\"Auto Filled\",\"readOnly\":\"true\",\"type\":\"text\",\"value\":\"destino_all\",\"label\":\"Shipping Address\"},{\"id\":\"snAndenSalida\",\"placeHolder\":\"Staying Location\",\"type\":\"textgroup\",\"value\":\"ubicacion_id\",\"regExp\":\"a-z0-9\",\"flags\":\"gi\",\"actions\":[{\"onkeyup\":\"if(isEnter(event)){choose(''snAndenSalida'',''snAndenSalida'',''choose_anden.jsp'',''ARRASTRE'');} else {check4data(this,''[^0-9a-z]'',''gi'');}\"}],\"btnActions\": [{\"onclick\":\"choose(''snAndenSalida'',''snAndenSalida'',''choose_anden.jsp'',''ARRASTRE'');\"}],\"label\":\"Staying Location\"},{\"id\":\"snAdmonSurtPedimentoPadre\",\"placeHolder\":\"Customs Requisition\",\"type\":\"textgroup\",\"value\":\"entrada_enc_referencia\",\"regExp\":\"a-z0-9\\\\u00E0-\\\\u00FC\\\\-\\\\., &amp;\",\"flags\":\"gi\",\"actions\":[{\"onkeyup\":\"if(isEnter(event)){ choose(''snAdmonSurtPedimentoPadre'',''snAdmonPedimentoPadreId,snAdmonSurtPedimentoPadre'',''choose_pedimento.jsp'',''0'');}\"},{\"onchange\":\"if(this.value!==''''){$(''#cnDrivenPicking'').prop(''checked'',true); $(''#cnDrivenPicking'').change();} else {$(''#cnDrivenPicking'').prop(''checked'',false);$(''#cnDrivenPicking'').change();}\"}],\"btnActions\": [{\"onclick\":\"choose(''snAdmonSurtPedimentoPadre'',''snAdmonPedimentoPadreId,snAdmonSurtPedimentoPadre'',''choose_pedimento.jsp'',''0'');\"}],\"label\":\"Customs Requisition\"},{\"id\":\"snAdmonSurtShippingDate\",\"placeHolder\":\"Shipping Date\",\"type\":\"text\",\"value\":\"salida_enc_fecha_embarque\",\"regExp\":\"0-9/:\",\"flags\":\"gi\",\"actions\":[{\"onclick\":\"openDatePicker2(''snAdmonSurtShippingDate'',event);\"}],\"label\":\"Shipping Date\"},{\"id\":\"snAdmonSurtDeliveryDate\",\"placeHolder\":\"Delivery Date\",\"type\":\"text\",\"value\":\"salida_enc_fecha_entrega\",\"regExp\":\"0-9/:\",\"flags\":\"gi\",\"actions\":[{\"onclick\":\"openDatePicker2(''snAdmonSurtDeliveryDate'',event);\"}],\"label\":\"Delivery Date\"},{\"id\":\"snAdmonSurtPacking\",\"placeHolder\":\"Packing\",\"type\":\"text\",\"value\":\"salida_enc_empaque\",\"regExp\":\"a-z0-9\\\\u00E0-\\\\u00FC\\\\-\\\\., &amp;\",\"flags\":\"gi\",\"actions\":[{\"onkeyup\":\"check4data(this,''[^0-9a-z]'',''gi'');\"}],\"label\":\"Packing\"},{\"id\":\"snAdmonSurtPedCve\",\"placeHolder\":\"Customs Requisition Key\",\"type\":\"text\",\"value\":\"salida_enc_pedimento_clave\",\"regExp\":\"a-z0-9\\\\-\",\"flags\":\"gi\",\"label\":\"Customs Requisition Key\",\"columnClase\":\"drivenPickingData\",\"columnStyle\":\"display:none;\"},{\"id\":\"snAdmonSurtObs\",\"placeHolder\":\"Remark\",\"placeHolderPlural\":\"Remarks\",\"type\":\"textarea\",\"value\":\"salida_enc_observaciones\",\"regExp\":\"\\\\d\\\\W\\\\w\",\"flags\":\"gi\",\"label\":\"Remark\",\"labelPlural\":\"Remarks\",\"columnLength\":\"12\"}], \"extras\": [{\"id\":\"extraInfoSalidaDetalle\", \"titulo\": {\"text\":\"Extra information\"}, \"columnLength\":\"12\", \"mainElements\":[{\"id\":\"snAdmonSurtExtra0\",\"type\":\"text\",\"value\":\"salida_enc_extra_0\",\"label\":\"Extra 0\"},{\"id\":\"snAdmonSurtExtra1\",\"type\":\"text\",\"value\":\"salida_enc_extra_1\",\"label\":\"Extra 1\"},{\"id\":\"snAdmonSurtExtra2\",\"type\":\"text\",\"value\":\"salida_enc_extra_2\",\"label\":\"Extra 2\"},{\"id\":\"snAdmonSurtExtra3\",\"type\":\"text\",\"value\":\"salida_enc_extra_3\",\"label\":\"Extra 3\"},{\"id\":\"snAdmonSurtExtra4\",\"type\":\"text\",\"value\":\"salida_enc_extra_4\",\"label\":\"Extra 4\"},{\"id\":\"snAdmonSurtExtra5\",\"type\":\"text\",\"value\":\"salida_enc_extra_5\",\"label\":\"Extra 5\"},{\"id\":\"snAdmonSurtExtra6\",\"type\":\"text\",\"value\":\"salida_enc_extra_6\",\"label\":\"Extra 6\"},{\"id\":\"snAdmonSurtExtra7\",\"type\":\"text\",\"value\":\"salida_enc_extra_7\",\"label\":\"Extra 7\"}]}],\"reportContainers\": [{\"id\":\"reportsPaging_0\",\"label\":\"Detail\",\"labelPlural\":\"Details\"}],\"botonesDerecha\":[{\"etiqueta\":\"Create Document\", \"accion\":\"admonSalida({accion:''0''});\",\"id\":\"btnCrearSalida\",\"tipo\":\"btn btn-primary\"}]}";
+                GatorScreenData screenData = gson.fromJson(json, GatorScreenData.class);
+                for(GatorAppButton boton: screenData.getRightButtons()) {
+                        //System.out.println(boton.getButtonLabel(GatorAppButton.BEFORE, i18n));
+                        System.out.println(boton.amIVisible(screenData.getValores()));
+                }
+        }
+}
