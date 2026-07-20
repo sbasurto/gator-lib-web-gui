@@ -30,5 +30,13 @@ class GatorJsonViewTest {
                 "{\"root\":{\"tag\":\"a\",\"attrs\":{\"href\":\"javascript:alert(1)\"}}}", Map.of()));
         assertThrows(IllegalArgumentException.class, () -> view.render(
                 "{\"root\":{\"tag\":\"button\",\"attrs\":{\"onclick\":\"alert(1)\"}}}", Map.of()));
+        assertThrows(IllegalArgumentException.class, () -> view.render(
+                "{\"root\":{\"tag\":\"img\",\"attrs\":{\"src\":\"data:text/html,bad\"}}}", Map.of()));
+    }
+
+    @Test
+    void permitsAccessibleNativeFormAttributes() {
+        assertEquals("<!doctype html><form><label for=\"code\">Clave</label><input id=\"code\" inputmode=\"numeric\"></form>",
+                view.render("{\"root\":{\"tag\":\"form\",\"children\":[{\"tag\":\"label\",\"attrs\":{\"for\":\"code\"},\"text\":\"Clave\"},{\"tag\":\"input\",\"attrs\":{\"id\":\"code\",\"inputmode\":\"numeric\"}}]}}", Map.of()));
     }
 }

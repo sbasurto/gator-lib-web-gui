@@ -27,13 +27,13 @@ public final class GatorJsonView {
     private static final Pattern VALUE = Pattern.compile("\\$\\{([A-Za-z0-9_.-]+)}");
     private static final Set<String> TAGS = Set.of(
             "html", "head", "body", "title", "meta", "link", "script", "header", "main", "nav",
-            "section", "div", "span", "strong", "small", "p", "h1", "h2", "a", "form", "label",
+            "section", "div", "span", "strong", "small", "p", "h1", "h2", "a", "img", "form", "label",
             "input", "button", "time", "dl", "dt", "dd", "pre");
     private static final Set<String> ATTRIBUTES = Set.of(
             "lang", "charset", "name", "content", "rel", "href", "src", "class", "id", "method",
             "type", "value", "minlength", "maxlength", "pattern", "autocomplete", "placeholder",
-            "required", "autofocus", "disabled", "title", "role", "aria-label");
-    private static final Set<String> VOID_TAGS = Set.of("meta", "link", "input");
+            "required", "autofocus", "disabled", "title", "role", "aria-label", "for", "inputmode", "alt");
+    private static final Set<String> VOID_TAGS = Set.of("meta", "link", "img", "input");
 
     public String renderResource(String resource, Map<String, ?> model) throws IOException {
         String name = resource.startsWith("/") ? resource.substring(1) : resource;
