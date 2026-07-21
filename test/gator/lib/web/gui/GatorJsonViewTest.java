@@ -36,7 +36,47 @@ class GatorJsonViewTest {
 
     @Test
     void permitsAccessibleNativeFormAttributes() {
-        assertEquals("<!doctype html><form><label for=\"code\">Clave</label><input id=\"code\" inputmode=\"numeric\"></form>",
-                view.render("{\"root\":{\"tag\":\"form\",\"children\":[{\"tag\":\"label\",\"attrs\":{\"for\":\"code\"},\"text\":\"Clave\"},{\"tag\":\"input\",\"attrs\":{\"id\":\"code\",\"inputmode\":\"numeric\"}}]}}", Map.of()));
+        assertEquals("<!doctype html><form id=\"codes\"><label for=\"code\">Clave</label><input id=\"code\" inputmode=\"numeric\"><button form=\"codes\"></button></form>",
+                view.render("{\"root\":{\"tag\":\"form\",\"attrs\":{\"id\":\"codes\"},\"children\":[{\"tag\":\"label\",\"attrs\":{\"for\":\"code\"},\"text\":\"Clave\"},{\"tag\":\"input\",\"attrs\":{\"id\":\"code\",\"inputmode\":\"numeric\"}},{\"tag\":\"button\",\"attrs\":{\"form\":\"codes\"}}]}}", Map.of()));
+    }
+
+    @Test
+    void permitsAccessibleContactPickerData() {
+        assertEquals("<!doctype html><button aria-controls=\"contacts\" aria-expanded=\"false\" data-contact-target=\"to\" data-contact-email=\"a@example.com\"></button>",
+                view.render("{\"root\":{\"tag\":\"button\",\"attrs\":{\"aria-controls\":\"contacts\",\"aria-expanded\":\"false\",\"data-contact-target\":\"to\",\"data-contact-email\":\"a@example.com\"}}}", Map.of()));
+    }
+
+    @Test
+    void permitsFolderDragDataWithoutEventHandlers() {
+        assertEquals("<!doctype html><a href=\"mail\" draggable=\"true\" data-folder=\"INBOX\">Entrada</a>",
+                view.render("{\"root\":{\"tag\":\"a\",\"attrs\":{\"href\":\"mail\",\"draggable\":\"true\",\"data-folder\":\"INBOX\"},\"text\":\"Entrada\"}}", Map.of()));
+    }
+
+    @Test
+    void permitsMessageUidForDragAndDrop() {
+        assertEquals("<!doctype html><a draggable=\"true\" data-folder=\"INBOX\" data-message-uid=\"42\"></a>",
+                view.render("{\"root\":{\"tag\":\"a\",\"attrs\":{\"draggable\":\"true\",\"data-folder\":\"INBOX\",\"data-message-uid\":\"42\"}}}", Map.of()));
+    }
+
+    @Test
+    void escapesMarkdownEditorContent() {
+        assertEquals("<!doctype html><textarea name=\"body\" rows=\"12\">&lt;script&gt;</textarea>",
+                view.render("{\"root\":{\"tag\":\"textarea\",\"attrs\":{\"name\":\"body\",\"rows\":\"12\"},\"text\":\"${body}\"}}",
+                        Map.of("body", "<script>")));
+    }
+
+    @Test
+    void permitsNativeDisclosureMenus() {
+        assertEquals("<!doctype html><details open><summary>Carpetas</summary><a href=\"mail\">Entrada</a></details>",
+                view.render("{\"root\":{\"tag\":\"details\",\"attrs\":{\"open\":\"true\"},\"children\":[{\"tag\":\"summary\",\"text\":\"Carpetas\"},{\"tag\":\"a\",\"attrs\":{\"href\":\"mail\"},\"text\":\"Entrada\"}]}}", Map.of()));
+    }
+
+    @Test
+    void isolatesAndEscapesEmbeddedHtml() {
+        assertEquals("<!doctype html><iframe sandbox=\"\" srcdoc=\"&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;\"></iframe>",
+                view.render("{\"root\":{\"tag\":\"iframe\",\"attrs\":{\"sandbox\":\"\",\"srcdoc\":\"${body}\"}}}",
+                        Map.of("body", "<script>alert(\"x\")</script>")));
+        assertThrows(IllegalArgumentException.class, () -> view.render(
+                "{\"root\":{\"tag\":\"iframe\",\"attrs\":{\"srcdoc\":\"${body}\"}}}", Map.of("body", "")));
     }
 }
