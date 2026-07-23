@@ -32,12 +32,14 @@ class GatorJsonViewTest {
                 "{\"root\":{\"tag\":\"button\",\"attrs\":{\"onclick\":\"alert(1)\"}}}", Map.of()));
         assertThrows(IllegalArgumentException.class, () -> view.render(
                 "{\"root\":{\"tag\":\"img\",\"attrs\":{\"src\":\"data:text/html,bad\"}}}", Map.of()));
+        assertThrows(IllegalArgumentException.class, () -> view.render(
+                "{\"root\":{\"tag\":\"form\",\"attrs\":{\"action\":\"javascript:alert(1)\"}}}", Map.of()));
     }
 
     @Test
     void permitsAccessibleNativeFormAttributes() {
-        assertEquals("<!doctype html><form id=\"codes\"><label for=\"code\">Clave</label><input id=\"code\" inputmode=\"numeric\"><button form=\"codes\"></button></form>",
-                view.render("{\"root\":{\"tag\":\"form\",\"attrs\":{\"id\":\"codes\"},\"children\":[{\"tag\":\"label\",\"attrs\":{\"for\":\"code\"},\"text\":\"Clave\"},{\"tag\":\"input\",\"attrs\":{\"id\":\"code\",\"inputmode\":\"numeric\"}},{\"tag\":\"button\",\"attrs\":{\"form\":\"codes\"}}]}}", Map.of()));
+        assertEquals("<!doctype html><form id=\"codes\" action=\"/mail\" enctype=\"multipart/form-data\"><label for=\"code\">Clave</label><input id=\"code\" inputmode=\"numeric\"><input type=\"file\" accept=\"image/png,image/jpeg\" multiple><button form=\"codes\"></button></form>",
+                view.render("{\"root\":{\"tag\":\"form\",\"attrs\":{\"id\":\"codes\",\"action\":\"/mail\",\"enctype\":\"multipart/form-data\"},\"children\":[{\"tag\":\"label\",\"attrs\":{\"for\":\"code\"},\"text\":\"Clave\"},{\"tag\":\"input\",\"attrs\":{\"id\":\"code\",\"inputmode\":\"numeric\"}},{\"tag\":\"input\",\"attrs\":{\"type\":\"file\",\"accept\":\"image/png,image/jpeg\",\"multiple\":\"true\"}},{\"tag\":\"button\",\"attrs\":{\"form\":\"codes\"}}]}}", Map.of()));
     }
 
     @Test

@@ -31,8 +31,9 @@ public final class GatorJsonView {
             "details", "summary",
             "input", "button", "textarea", "time", "dl", "dt", "dd", "pre", "iframe");
     private static final Set<String> ATTRIBUTES = Set.of(
-            "lang", "charset", "name", "content", "rel", "href", "src", "class", "id", "method", "form",
+            "lang", "charset", "name", "content", "rel", "href", "src", "class", "id", "method", "action", "form",
             "type", "value", "minlength", "maxlength", "pattern", "autocomplete", "placeholder",
+            "enctype", "accept", "multiple",
             "required", "autofocus", "disabled", "open", "title", "role", "aria-label", "aria-controls",
             "aria-expanded", "for", "inputmode", "alt",
             "sandbox", "srcdoc", "referrerpolicy", "aria-hidden", "defer", "draggable",
@@ -40,7 +41,7 @@ public final class GatorJsonView {
             "data-contact-target", "data-contact-email", "rows", "spellcheck");
     private static final Set<String> VOID_TAGS = Set.of("meta", "link", "img", "input");
     private static final Set<String> BOOLEAN_ATTRIBUTES = Set.of(
-            "required", "autofocus", "disabled", "open", "defer");
+            "required", "autofocus", "disabled", "open", "defer", "multiple");
 
     public String renderResource(String resource, Map<String, ?> model) throws IOException {
         String name = resource.startsWith("/") ? resource.substring(1) : resource;
@@ -98,7 +99,7 @@ public final class GatorJsonView {
             if (!ATTRIBUTES.contains(name) || name.startsWith("on"))
                 throw new IllegalArgumentException("Unsupported attribute: " + name);
             String value = interpolate(attribute.getValue().getAsString(), scopes);
-            if ((name.equals("href") || name.equals("src")) && unsafeUrl(value))
+            if ((name.equals("href") || name.equals("src") || name.equals("action")) && unsafeUrl(value))
                 throw new IllegalArgumentException("Unsafe URL");
             if (BOOLEAN_ATTRIBUTES.contains(name) && value.equals("false")) continue;
             html.append(' ').append(name);
