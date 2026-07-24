@@ -29,19 +29,20 @@ public final class GatorJsonView {
             "html", "head", "body", "title", "meta", "link", "script", "header", "main", "nav",
             "section", "div", "span", "strong", "small", "p", "h1", "h2", "a", "img", "form", "label",
             "details", "summary",
-            "input", "button", "textarea", "time", "dl", "dt", "dd", "pre", "iframe");
+            "input", "button", "textarea", "select", "option", "time", "dl", "dt", "dd", "pre", "iframe",
+            "table", "thead", "tbody", "tr", "th", "td");
     private static final Set<String> ATTRIBUTES = Set.of(
             "lang", "charset", "name", "content", "rel", "href", "src", "class", "id", "method", "action", "form",
-            "type", "value", "minlength", "maxlength", "pattern", "autocomplete", "placeholder",
+            "type", "value", "min", "max", "minlength", "maxlength", "pattern", "autocomplete", "placeholder",
             "enctype", "accept", "multiple",
-            "required", "autofocus", "disabled", "open", "title", "role", "aria-label", "aria-controls",
+            "required", "autofocus", "disabled", "checked", "selected", "open", "title", "role", "aria-label", "aria-controls",
             "aria-expanded", "for", "inputmode", "alt",
             "sandbox", "srcdoc", "referrerpolicy", "aria-hidden", "defer", "draggable",
             "data-folder", "data-message-uid", "data-csrf", "data-drop-root", "data-md",
             "data-contact-target", "data-contact-email", "rows", "spellcheck");
     private static final Set<String> VOID_TAGS = Set.of("meta", "link", "img", "input");
     private static final Set<String> BOOLEAN_ATTRIBUTES = Set.of(
-            "required", "autofocus", "disabled", "open", "defer", "multiple");
+            "required", "autofocus", "disabled", "checked", "selected", "open", "defer", "multiple");
 
     public String renderResource(String resource, Map<String, ?> model) throws IOException {
         String name = resource.startsWith("/") ? resource.substring(1) : resource;
