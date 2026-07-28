@@ -36,7 +36,7 @@ public final class GatorJsonView {
             "type", "value", "min", "max", "minlength", "maxlength", "pattern", "autocomplete", "placeholder",
             "enctype", "accept", "multiple",
             "required", "autofocus", "disabled", "checked", "selected", "open", "title", "role", "aria-label", "aria-controls",
-            "aria-expanded", "for", "inputmode", "alt",
+            "aria-expanded", "aria-multiline", "for", "inputmode", "alt", "contenteditable",
             "sandbox", "srcdoc", "referrerpolicy", "aria-hidden", "defer", "draggable",
             "data-folder", "data-message-uid", "data-csrf", "data-drop-root", "data-md",
             "data-contact-target", "data-contact-email", "rows", "spellcheck");

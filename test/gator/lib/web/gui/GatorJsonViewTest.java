@@ -49,6 +49,12 @@ class GatorJsonViewTest {
     }
 
     @Test
+    void permitsAccessibleRichTextEditor() {
+        assertEquals("<!doctype html><div id=\"editor\" contenteditable=\"true\" role=\"textbox\" aria-label=\"Contenido HTML\" aria-multiline=\"true\"></div>",
+                view.render("{\"root\":{\"tag\":\"div\",\"attrs\":{\"id\":\"editor\",\"contenteditable\":\"true\",\"role\":\"textbox\",\"aria-label\":\"Contenido HTML\",\"aria-multiline\":\"true\"}}}", Map.of()));
+    }
+
+    @Test
     void permitsFolderDragDataWithoutEventHandlers() {
         assertEquals("<!doctype html><a href=\"mail\" draggable=\"true\" data-folder=\"INBOX\">Entrada</a>",
                 view.render("{\"root\":{\"tag\":\"a\",\"attrs\":{\"href\":\"mail\",\"draggable\":\"true\",\"data-folder\":\"INBOX\"},\"text\":\"Entrada\"}}", Map.of()));
