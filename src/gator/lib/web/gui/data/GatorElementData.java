@@ -186,7 +186,12 @@ public class GatorElementData {
         /**
          * Element's action, action to be performed when the element is clicked or other event occurs.
          */
-        private final ArrayList<HashMap<String,String>> actions = new ArrayList<>();
+        private ArrayList<HashMap<String,String>> actions = new ArrayList<>();
+
+        private ArrayList<HashMap<String,String>> actions() {
+                if(this.actions == null) this.actions = new ArrayList<>();
+                return this.actions;
+        }
 
         /**
          * Element's button actions, action to be performed when the element is clicked or other event occurs.
@@ -629,7 +634,7 @@ public class GatorElementData {
          * @param accion A HashMap with action,realAction as action="realAction".
          */
         public void addAction(HashMap<String,String> accion) {
-                this.actions.add(accion);
+                actions().add(accion);
         }
         /**
          * Allows to retrieve the actions of element.
@@ -641,7 +646,7 @@ public class GatorElementData {
                 String tmp = "";
                 String comilla = "\"";
                 Pattern comillasPat = Pattern.compile("\"");
-		Iterator it = this.actions.iterator();
+		Iterator it = actions().iterator();
 		while(it.hasNext()) {
                         HashMap<String,String> attr = (HashMap<String,String>) it.next();
                         Iterator it0 = attr.entrySet().iterator();
@@ -670,7 +675,7 @@ public class GatorElementData {
          */
         public ArrayList<HashMap<String, String>> getActionsMap(HashMap<String, String> valoresScr) {
                 HashMap<String, String> tmp = new HashMap<>();
-		Iterator it = this.actions.iterator();
+		Iterator it = actions().iterator();
 		while(it.hasNext()) {
                         HashMap<String,String> attr = (HashMap<String,String>) it.next();
                         Iterator it0 = attr.entrySet().iterator();
