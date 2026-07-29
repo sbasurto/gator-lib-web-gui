@@ -367,7 +367,7 @@ public class GatorElementData {
          * @return The value for this element.
          */
         public String getId() {
-                return this.id;
+                return this.id == null?"":this.id;
         }
         /**
          * Allows to set that elements will be created at server level.
