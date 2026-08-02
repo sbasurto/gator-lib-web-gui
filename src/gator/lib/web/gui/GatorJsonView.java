@@ -28,7 +28,7 @@ public final class GatorJsonView {
     private static final Set<String> TAGS = Set.of(
             "html", "head", "body", "title", "meta", "link", "script", "header", "main", "nav",
             "section", "div", "span", "strong", "small", "p", "h1", "h2", "a", "img", "form", "label",
-            "details", "summary", "progress",
+            "details", "summary",
             "input", "button", "textarea", "select", "option", "time", "dl", "dt", "dd", "pre", "iframe",
             "table", "thead", "tbody", "tr", "th", "td", "progress");
     private static final Set<String> ATTRIBUTES = Set.of(
