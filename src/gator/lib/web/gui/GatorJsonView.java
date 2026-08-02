@@ -30,7 +30,7 @@ public final class GatorJsonView {
             "section", "div", "span", "strong", "small", "p", "h1", "h2", "a", "img", "form", "label",
             "details", "summary",
             "input", "button", "textarea", "select", "option", "time", "dl", "dt", "dd", "pre", "iframe",
-            "table", "thead", "tbody", "tr", "th", "td");
+            "table", "thead", "tbody", "tr", "th", "td", "progress");
     private static final Set<String> ATTRIBUTES = Set.of(
             "lang", "charset", "name", "content", "rel", "href", "src", "class", "id", "method", "action", "form",
             "type", "value", "min", "max", "minlength", "maxlength", "pattern", "autocomplete", "placeholder",

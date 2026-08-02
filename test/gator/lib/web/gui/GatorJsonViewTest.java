@@ -80,6 +80,12 @@ class GatorJsonViewTest {
     }
 
     @Test
+    void permitsNativeProgressIndicators() {
+        assertEquals("<!doctype html><progress class=\"ranking\" value=\"8\" max=\"10\" aria-label=\"8 mensajes\"></progress>",
+                view.render("{\"root\":{\"tag\":\"progress\",\"attrs\":{\"class\":\"ranking\",\"value\":\"8\",\"max\":\"10\",\"aria-label\":\"8 mensajes\"}}}", Map.of()));
+    }
+
+    @Test
     void isolatesAndEscapesEmbeddedHtml() {
         assertEquals("<!doctype html><iframe sandbox=\"\" srcdoc=\"&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;\"></iframe>",
                 view.render("{\"root\":{\"tag\":\"iframe\",\"attrs\":{\"sandbox\":\"\",\"srcdoc\":\"${body}\"}}}",
