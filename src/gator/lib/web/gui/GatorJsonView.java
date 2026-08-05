@@ -32,7 +32,7 @@ public final class GatorJsonView {
             "input", "button", "textarea", "select", "option", "time", "dl", "dt", "dd", "pre", "iframe",
             "table", "thead", "tbody", "tr", "th", "td", "progress");
     private static final Set<String> ATTRIBUTES = Set.of(
-            "lang", "charset", "name", "content", "rel", "href", "src", "class", "id", "method", "action", "form",
+            "lang", "charset", "name", "content", "rel", "target", "href", "src", "class", "id", "method", "action", "form",
             "type", "value", "min", "max", "minlength", "maxlength", "pattern", "autocomplete", "placeholder",
             "enctype", "accept", "multiple",
             "required", "autofocus", "disabled", "checked", "selected", "open", "title", "role", "aria-label", "aria-controls",
@@ -95,6 +95,13 @@ public final class GatorJsonView {
     }
 
     private void renderAttributes(JsonObject attributes, Deque<Map<String, ?>> scopes, StringBuilder html) {
+        if (attributes.has("target")) {
+            String target = interpolate(attributes.get("target").getAsString(), scopes);
+            String rel = attributes.has("rel") ? interpolate(attributes.get("rel").getAsString(), scopes) : "";
+            Set<String> relations = Set.of(rel.toLowerCase().split("\\s+"));
+            if (!"_blank".equals(target) || !relations.containsAll(Set.of("noopener", "noreferrer")))
+                throw new IllegalArgumentException("Unsafe link target");
+        }
         for (Map.Entry<String, JsonElement> attribute : attributes.entrySet()) {
             String name = attribute.getKey().toLowerCase();
             if (!ATTRIBUTES.contains(name) || name.startsWith("on"))

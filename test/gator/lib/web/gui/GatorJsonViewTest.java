@@ -61,6 +61,14 @@ class GatorJsonViewTest {
     }
 
     @Test
+    void permitsOnlyIsolatedBlankTargets() {
+        assertEquals("<!doctype html><a href=\"document.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Abrir</a>",
+                view.render("{\"root\":{\"tag\":\"a\",\"attrs\":{\"href\":\"document.pdf\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\"},\"text\":\"Abrir\"}}", Map.of()));
+        assertThrows(IllegalArgumentException.class, () -> view.render(
+                "{\"root\":{\"tag\":\"a\",\"attrs\":{\"href\":\"document.pdf\",\"target\":\"_blank\"}}}", Map.of()));
+    }
+
+    @Test
     void permitsMessageUidForDragAndDrop() {
         assertEquals("<!doctype html><a draggable=\"true\" data-folder=\"INBOX\" data-message-uid=\"42\"></a>",
                 view.render("{\"root\":{\"tag\":\"a\",\"attrs\":{\"draggable\":\"true\",\"data-folder\":\"INBOX\",\"data-message-uid\":\"42\"}}}", Map.of()));
