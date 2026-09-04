@@ -2,6 +2,7 @@ package gator.lib.web.gui;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.gson.Gson;
 import gator.lib.i18.GappTranslator;
@@ -30,5 +31,18 @@ class GatorElementDataTest {
 
         assertDoesNotThrow(() -> element.buildGeneric(screen, element, i18n, "/"));
         assertDoesNotThrow(() -> element.buildGeneric2(screen, element, i18n, "/", true));
+    }
+
+    @Test
+    void rendersNativeLocalDateTimeInput() {
+        var element = new Gson().fromJson("{\"tag\":\"input\",\"id\":\"snFechaHora\",\"value\":\"fecha\",\"actions\":[{\"type\":\"datetime-local\"}]}", GatorElementData.class);
+        var screen = new GatorScreenData();
+        screen.addValor("fecha", "2026-09-04T14:30");
+        var i18n = new GappTranslator("es").getI18n();
+
+        assertTrue(element.buildGeneric2(screen, element, i18n, "/", true)
+                .contains("type=\"datetime-local\""));
+        assertTrue(element.buildGeneric2(screen, element, i18n, "/", true)
+                .contains("value='2026-09-04T14:30'"));
     }
 }
