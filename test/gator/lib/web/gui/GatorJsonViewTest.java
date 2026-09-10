@@ -101,4 +101,44 @@ class GatorJsonViewTest {
         assertThrows(IllegalArgumentException.class, () -> view.render(
                 "{\"root\":{\"tag\":\"iframe\",\"attrs\":{\"srcdoc\":\"${body}\"}}}", Map.of("body", "")));
     }
+
+    @Test
+    void permitsOpenEndedAttributesAndEscapesValues() {
+        String json = """
+                {"root":{"tag":"main","attrs":{"data-mail-account":"${account}",
+                "data-mail-theme-picker":"true","data-mail-nav":"entrada",
+                "tabindex":"-1","aria-live":"polite","custom-feature":"enabled"}}}
+                """;
+        assertEquals("<!doctype html><main data-mail-account=\"a&amp;&quot;b\" data-mail-theme-picker=\"true\" data-mail-nav=\"entrada\" tabindex=\"-1\" aria-live=\"polite\" custom-feature=\"enabled\"></main>",
+                view.render(json, Map.of("account", "a&\"b")));
+    }
+
+    @Test
+    void rejectsAttributeInjectionAndActiveContent() {
+        for (String name : List.of("", "x y", "x=bad", "x\">", "x/onclick", "onkeyup", "OnClick", "style")) {
+            String json = new com.google.gson.Gson().toJson(Map.of("root",
+                    Map.of("tag", "button", "attrs", Map.of(name, "value"))));
+            assertThrows(IllegalArgumentException.class, () -> view.render(json, Map.of()), name);
+        }
+        for (String name : List.of("href", "src", "action", "formaction", "xlink:href", "srcset", "imagesrcset")) {
+            String json = new com.google.gson.Gson().toJson(Map.of("root",
+                    Map.of("tag", "button", "attrs", Map.of(name, "${url}"))));
+            for (String url : List.of("javascript:alert(1)", "java\tscript:alert(1)", "vbscript:bad", "data:text/html,bad"))
+                assertThrows(IllegalArgumentException.class, () -> view.render(json, Map.of("url", url)), name + ": " + url);
+        }
+    }
+
+    @Test
+    void requiresEffectiveIsolationForEmbeddedContent() {
+        for (String sandbox : List.of("allow-scripts", "allow-same-origin", "ALLOW-SCRIPTS allow-popups")) {
+            assertThrows(IllegalArgumentException.class, () -> view.render(
+                    "{\"root\":{\"tag\":\"iframe\",\"attrs\":{\"sandbox\":\"${sandbox}\",\"srcdoc\":\"body\"}}}",
+                    Map.of("sandbox", sandbox)));
+        }
+        assertThrows(IllegalArgumentException.class, () -> view.render(
+                "{\"root\":{\"tag\":\"div\",\"attrs\":{\"srcdoc\":\"body\"}}}", Map.of()));
+        assertEquals("<!doctype html><iframe sandbox=\"allow-popups allow-popups-to-escape-sandbox\" srcdoc=\"&lt;p&gt;Correo&lt;/p&gt;\"></iframe>",
+                view.render("{\"root\":{\"tag\":\"iframe\",\"attrs\":{\"SANDBOX\":\"allow-popups allow-popups-to-escape-sandbox\",\"SRCDOC\":\"${body}\"}}}",
+                        Map.of("body", "<p>Correo</p>")));
+    }
 }
