@@ -29,3 +29,12 @@ The sandbox cannot grant `allow-scripts` or `allow-same-origin`; this preserves
 the isolated HTML mail reader. Existing link-target protections still apply.
 Screen definitions remain trusted application templates, not an HTML sanitizer
 for arbitrary user-provided JSON. No `acciones` property is introduced.
+
+## Session pages
+
+`GatorSessionPages.confirmation` and `signedOut` render the same logout screens
+for Spring applications and Gator Mail. They use `gator-lib-i18` through
+`GappTranslator`, the shared favicon, and resources under `/assets/`.
+The caller owns session invalidation and CSRF verification. Confirmation is
+read-only; the form submits a POST only after acceptance. Without SweetAlert,
+the normal form remains usable.

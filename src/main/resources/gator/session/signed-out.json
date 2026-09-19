@@ -1,0 +1,78 @@
+{
+  "root": {
+    "tag": "html",
+    "attrs": {
+      "lang": "${language}"
+    },
+    "children": [
+      {
+        "tag": "head",
+        "children": [
+          {
+            "tag": "meta",
+            "attrs": {
+              "charset": "UTF-8"
+            }
+          },
+          {
+            "tag": "meta",
+            "attrs": {
+              "name": "viewport",
+              "content": "width=device-width, initial-scale=1"
+            }
+          },
+          {
+            "tag": "title",
+            "text": "${title}"
+          },
+          {
+            "tag": "link",
+            "attrs": {
+              "rel": "icon",
+              "href": "/eimg/softgator/favicon-softgator.png"
+            }
+          },
+          {
+            "tag": "link",
+            "attrs": {
+              "rel": "stylesheet",
+              "href": "${contextPath}/assets/gator-session.css"
+            }
+          }
+        ]
+      },
+      {
+        "tag": "body",
+        "children": [
+          {
+            "tag": "main",
+            "children": [
+              {
+                "tag": "img",
+                "attrs": {
+                  "src": "/eimg/softGatorNewAlone.png",
+                  "alt": "Soft Gator"
+                }
+              },
+              {
+                "tag": "h1",
+                "text": "${title}"
+              },
+              {
+                "tag": "p",
+                "text": "${copy}"
+              },
+              {
+                "tag": "a",
+                "text": "${login}",
+                "attrs": {
+                  "href": "${contextPath}/"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

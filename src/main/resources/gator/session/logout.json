@@ -1,0 +1,121 @@
+{
+  "root": {
+    "tag": "html",
+    "attrs": {
+      "lang": "${language}"
+    },
+    "children": [
+      {
+        "tag": "head",
+        "children": [
+          {
+            "tag": "meta",
+            "attrs": {
+              "charset": "UTF-8"
+            }
+          },
+          {
+            "tag": "meta",
+            "attrs": {
+              "name": "viewport",
+              "content": "width=device-width, initial-scale=1"
+            }
+          },
+          {
+            "tag": "title",
+            "text": "${title}"
+          },
+          {
+            "tag": "link",
+            "attrs": {
+              "rel": "icon",
+              "href": "/eimg/softgator/favicon-softgator.png"
+            }
+          },
+          {
+            "tag": "link",
+            "attrs": {
+              "rel": "stylesheet",
+              "href": "${contextPath}/assets/gator-session.css"
+            }
+          },
+          {
+            "tag": "link",
+            "attrs": {
+              "rel": "stylesheet",
+              "href": "/elib/css2/sweetalert2.min.css?v=11.23.0"
+            }
+          },
+          {
+            "tag": "script",
+            "attrs": {
+              "src": "/elib/js/sweetalert2.all.min.js",
+              "defer": "true"
+            }
+          },
+          {
+            "tag": "script",
+            "attrs": {
+              "src": "${contextPath}/assets/gator-logout.js",
+              "defer": "true"
+            }
+          }
+        ]
+      },
+      {
+        "tag": "body",
+        "children": [
+          {
+            "tag": "main",
+            "attrs": {
+              "id": "gator-logout-fallback"
+            },
+            "children": [
+              {
+                "tag": "h1",
+                "text": "${title}",
+                "attrs": {
+                  "id": "gator-logout-title"
+                }
+              },
+              {
+                "tag": "form",
+                "attrs": {
+                  "id": "gator-logout-form",
+                  "method": "post",
+                  "action": "${action}"
+                },
+                "children": [
+                  {
+                    "tag": "input",
+                    "attrs": {
+                      "type": "hidden",
+                      "name": "${csrfName}",
+                      "value": "${csrfToken}"
+                    }
+                  },
+                  {
+                    "tag": "button",
+                    "text": "${confirm}",
+                    "attrs": {
+                      "id": "gator-logout-confirm",
+                      "type": "submit"
+                    }
+                  },
+                  {
+                    "tag": "a",
+                    "text": "${cancel}",
+                    "attrs": {
+                      "id": "gator-logout-cancel",
+                      "href": "${cancelUrl}"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
