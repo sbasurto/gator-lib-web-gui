@@ -417,7 +417,19 @@ public class GatorAppButton {
          * @return Button type by default is primary.
          */
         public String getType() {
-                return this.tipo == null?"btn btn-primary":this.tipo;
+                return ellipsisClasses(this.etiqueta, this.tipo == null?"btn btn-primary":this.tipo);
+        }
+
+        /** Keeps lookup buttons consistent while preserving size and layout classes. */
+        public static String ellipsisClasses(String label, String classes) {
+                if (!"...".equals(label == null ? "" : label.trim()) && !"…".equals(label == null ? "" : label.trim())) {
+                        return classes;
+                }
+                String preserved = (classes == null ? "" : classes)
+                        .replaceAll("(?<!\\S)btn-(?:outline-)?(?:primary|secondary|success|danger|warning|info|light|dark|link|default)(?!\\S)", "")
+                        .replaceAll("(?<!\\S)(?:btn|gator-ellipsis-button)(?!\\S)", "")
+                        .trim().replaceAll("\\s+", " ");
+                return "btn btn-info gator-ellipsis-button" + (preserved.isEmpty() ? "" : " " + preserved);
         }
 
 	/**

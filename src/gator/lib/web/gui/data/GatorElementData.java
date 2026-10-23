@@ -1091,6 +1091,13 @@ public class GatorElementData {
                         }
                 }
                 
+                if ("button".equals(this.tag) || ("a".equals(this.tag) && (" " + toReturn + " ").contains(" btn "))) {
+                        return GatorAppButton.ellipsisClasses(this.label, toReturn);
+                }
+                if ("input".equals(this.tag) && actions().stream().anyMatch(action ->
+                        java.util.Set.of("button", "submit", "reset").contains(action.getOrDefault("type", "")))) {
+                        return GatorAppButton.ellipsisClasses(getRealValue(valoresScr.get(getValue())), toReturn);
+                }
                 return toReturn;
         }
         /**
