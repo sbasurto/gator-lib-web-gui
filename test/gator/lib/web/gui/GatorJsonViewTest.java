@@ -11,6 +11,11 @@ import org.junit.jupiter.api.Test;
 class GatorJsonViewTest {
     private final GatorJsonView view = new GatorJsonView();
 
+    @Test void permitsNativeDialogsAndSemanticPageSections() {
+        assertEquals("<!doctype html><aside><h3>Panel</h3><dialog aria-labelledby=\"title\"><footer>Pie</footer></dialog></aside>",
+                view.render("{\"root\":{\"tag\":\"aside\",\"children\":[{\"tag\":\"h3\",\"text\":\"Panel\"},{\"tag\":\"dialog\",\"attrs\":{\"aria-labelledby\":\"title\"},\"children\":[{\"tag\":\"footer\",\"text\":\"Pie\"}]}]}}", Map.of()));
+    }
+
     @Test
     void escapesValuesAndRepeatsItems() {
         String json = """
