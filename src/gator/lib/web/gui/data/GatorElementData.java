@@ -587,6 +587,7 @@ public class GatorElementData {
         public String getLabel(I18n i18n, HashMap<String, String> valoresScr) {
                 String realLabel = "";
                 if(this.label == null) this.label = "";      
+                if ("script".equals(tag) && this.label.contains("@gator/")) return ScreenActions.startup(this.label);
                 translator.setI18n(i18n);
                 realLabel = translator.getGenericTranslate(this.label, this.getLabelPlural(), this.getLabelContext());
                 int i = 0;
@@ -700,7 +701,7 @@ public class GatorElementData {
                 gappLog.setLevel(0);
                 gappLog.addMessage("Valores a reemplazar: " + this.valoresToReplace, 100);
                 gappLog.addMessage("Cadena antes: " + cadena, 100);
-                String tmpAccion = cadena;                
+                String tmpAccion = ScreenActions.resolve(cadena);
                 if(this.valoresToReplace != null) {
                         if(!this.valoresToReplace.isEmpty()) {                                
                                 for(String x : this.valoresToReplace) {
@@ -890,10 +891,11 @@ public class GatorElementData {
                         Iterator it0 = attr.entrySet().iterator();
                         while(it0.hasNext()) {
                                 Map.Entry pairs = (Map.Entry) it0.next();
-                                if(comillasPat.matcher((String)pairs.getValue()).find()) {
+                                String value = ScreenActions.resolve((String) pairs.getValue());
+                                if(comillasPat.matcher(value).find()) {
                                     comilla = "'";
                                 }
-                                tmp += pairs.getKey() + "=" + comilla + pairs.getValue() + comilla;
+                                tmp += pairs.getKey() + "=" + comilla + value + comilla;
                         }
 		}
 		return tmp.replaceAll("[\\s]*$", "");
@@ -1172,13 +1174,14 @@ public class GatorElementData {
                         Iterator it0 = attr.entrySet().iterator();
                         while(it0.hasNext()) {
                                 Map.Entry pairs = (Map.Entry) it0.next();
-                                if(comillasPat.matcher((String)pairs.getValue()).find()) {
+                                String value = ScreenActions.resolve((String) pairs.getValue());
+                                if(comillasPat.matcher(value).find()) {
                                     comilla = "'";
                                 }
                                 if(replaceI) {
-                                        tmp += pairs.getKey() + "=" + comilla + ((String)pairs.getValue()).replaceAll("::i::", getI() + "") + comilla;
+                                        tmp += pairs.getKey() + "=" + comilla + value.replaceAll("::i::", getI() + "") + comilla;
                                 } else {
-                                        tmp += pairs.getKey() + "=" + comilla + pairs.getValue() + comilla;
+                                        tmp += pairs.getKey() + "=" + comilla + value + comilla;
                                 }
                         }
 		}

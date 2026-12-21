@@ -1,0 +1,16 @@
+{
+  "pool": "function(id){pushButton('reportesLink'+id);}",
+  "choose": "function(id,options,search){$('#toChoose').val(options);$(document.getElementById(id+'Search')).val(searchOnIframes(search).value);pushButton('reportesLink'+id);}",
+  "menu": "function(id,screen){$(document.getElementById(id)).on('click',function(){gappMenu.getSubmenu({screen:screen});});}",
+  "system": "function(id,path,config){$(document.getElementById('db'+id)).on('click',function(){openSystem({db_context_path:path,db_conf_file2:config});});}",
+  "receive": "function(id,next){$(document.getElementById(id)).on('keyup',function(event){if(typeof window.gatorRFResolveStep!=='function' && isEnter(event)){pushButton('btnIngresar');showMobNextF(Number(next));}});}",
+  "count": "function(id,next){if(next!=null)document.getElementById(id+'Parent').setAttribute('data-next',next);$(document.getElementById(id)).on('keyup',function(event){if(isEnter(event))pushButton('btnContar');});}",
+  "pick": "function(id,next,reset){\n const field=$(document.getElementById(id));\n if(reset)field.off('keyup');\n field.on('keyup',function(event){\n  if(isEnter(event))checkCantidadSurtido({e:event,against:'form',field:'snCurrMovCant',whichOne:$('#snPickedQty').val(),next:Number(next),handler:'pushButtonAfterCheckMe',esNeto:'snCurrMovEsNeto',cantidadNeta:'snCurrMovCantNeto',theId:'snPickedQty'});\n  else checkForData({kind:'numbers',elemento:this});\n });\n}",
+  "rfid": "function(){const fields=$('#formEntradaRFIdRF .rfField[data-showme]').get().sort((a,b)=>Number(a.dataset.showme)-Number(b.dataset.showme));fields.forEach((field,i)=>$(field).attr('data-showme',i+1));}",
+  "prices": "function(){$.getScript(contextPath+'/assets/supplier-prices-v07.js?v=7').fail(function(){document.getElementById('status').textContent='No se pudo cargar la pantalla. Recargue para reintentar.';});}",
+  "imports": "function(){$.getScript(contextPath+'/assets/importaciones.js').fail(function(){document.getElementById('gator-importaciones').textContent='No se pudo cargar importaciones. Recargue para reintentar.';});}",
+  "pending": "function(){(function(){const rows=Array.from(document.querySelectorAll('#pendingEventsRows .gator-pending-event-row')),size=document.getElementById('pendingEventsPageSize'),count=document.getElementById('pendingEventsCount'),pageLabel=document.getElementById('pendingEventsPage'),prev=document.getElementById('pendingEventsPrev'),next=document.getElementById('pendingEventsNext');let page=0,pageSize=Number(size.value)||5;function render(){const pages=Math.max(1,Math.ceil(rows.length/pageSize));page=Math.max(0,Math.min(page,pages-1));rows.forEach((row,index)=>row.hidden=index<page*pageSize||index>=(page+1)*pageSize);count.textContent=rows.length+' eventos';pageLabel.textContent=(page+1)+' / '+pages;prev.disabled=page===0;next.disabled=page>=pages-1;}size.addEventListener('change',()=>{page=0;pageSize=Number(size.value)||5;render();});prev.addEventListener('click',()=>{page--;render();});next.addEventListener('click',()=>{page++;render();});render();})();}",
+  "production": "function(){$(function(){produccionInicializar();});}",
+  "vas": "function(){$(function(){vasTareas.iniciar();});}",
+  "finished": "function(){$(function(){produccionInicializar();vasTareas.atajo();});}"
+}
