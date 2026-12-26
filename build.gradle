@@ -44,3 +44,10 @@ tasks.named('test') {
 tasks.named('clean') {
     delete 'dist'
 }
+
+tasks.named('processResources') {
+    from('../../internal/lib/external') {
+        into 'META-INF/resources/assets/vendor'
+        include 'js/sweetalert2.all.min.js', 'css2/sweetalert2.min.css'
+    }
+}

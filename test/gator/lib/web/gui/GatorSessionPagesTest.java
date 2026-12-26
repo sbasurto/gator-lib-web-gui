@@ -11,6 +11,9 @@ class GatorSessionPagesTest {
         assertTrue(html.contains("favicon-softgator.png"));
         assertTrue(html.contains("method=\"post\""));
         assertTrue(html.contains("/mail/assets/gator-logout.js"));
+        assertTrue(html.contains("/mail/assets/vendor/js/sweetalert2.all.min.js"));
+        assertTrue(html.contains("/mail/assets/vendor/css2/sweetalert2.min.css"));
+        assertFalse(html.contains("/elib/"));
         assertFalse(html.contains("<script>bad</script>"));
         assertTrue(GatorSessionPages.confirmation("/wms", "es", "/wms/logout", "csrf", "token", "/wms/")
                 .contains("¿Desea cerrar la sesión?"));

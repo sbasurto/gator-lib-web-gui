@@ -43,13 +43,13 @@
             "tag": "link",
             "attrs": {
               "rel": "stylesheet",
-              "href": "/elib/css2/sweetalert2.min.css?v=11.23.0"
+              "href": "${contextPath}/assets/vendor/css2/sweetalert2.min.css?v=11.23.0"
             }
           },
           {
             "tag": "script",
             "attrs": {
-              "src": "/elib/js/sweetalert2.all.min.js",
+              "src": "${contextPath}/assets/vendor/js/sweetalert2.all.min.js",
               "defer": "true"
             }
           },
