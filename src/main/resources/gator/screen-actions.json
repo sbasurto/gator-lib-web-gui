@@ -1991,5 +1991,7 @@
   "@gator/validaEtiquetasRFId-65764db2d51849ed": "validaEtiquetasRFId({isRemove: '1', domId: 'rfidOutboundResponse'});",
   "@gator/validaEtiquetasRFId-7cab433479892d19": "validaEtiquetasRFId({});",
   "@gator/validaEtiquetasRFId-acc2cb2a578d5033": "validaEtiquetasRFId({isRemove: '1'});",
-  "@gator/verifyBankQuantity-22931bdedabbeddf": "verifyBankQuantity();"
+  "@gator/verifyBankQuantity-22931bdedabbeddf": "verifyBankQuantity();",
+  "@gator/wmsEnramparUnidad-b7b0eef8de584424": "wmsEnramparUnidad('entrada');",
+  "@gator/wmsEnramparUnidad-aad8138d330b16eb": "wmsEnramparUnidad('salida');"
 }
