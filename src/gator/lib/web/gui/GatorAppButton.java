@@ -21,6 +21,7 @@ package gator.lib.web.gui;
 import gator.lib.logs.GappLogging;
 import gator.lib.web.gui.data.GatorConditionData;
 import gator.lib.web.gui.data.GatorElementData;
+import gator.lib.web.gui.data.ScreenActions;
 import java.util.ArrayList;
 import java.util.HashMap;
 import org.xnap.commons.i18n.I18n;
@@ -298,7 +299,7 @@ public class GatorAppButton {
 	 * @return A string an action for the button, this is different of button's actions.
 	 */
         public String getAccion(HashMap<String, String> valoresScr) {
-                String tmpAccion = this.accion;
+                String tmpAccion = getAccion();
                 if(this.valores != null) {
                         if(!this.valores.isEmpty()) {
                                 for(String x : this.valores) {
@@ -307,7 +308,7 @@ public class GatorAppButton {
                                 }
                         }
                 }
-                return tmpAccion == null?"":tmpAccion;
+                return tmpAccion;
         }
         /**
 	 * Allow to obtain the main attributes of button.
@@ -316,19 +317,11 @@ public class GatorAppButton {
 	 * @return A string an action for the button, this is different of button's actions.
 	 */
         public String getAccion(HashMap<String, String> valoresScr, GatorElementData elemento) {
-                String tmpAccion = this.accion;
-                if(this.valores != null) {
-                        if(!this.valores.isEmpty()) {
-                                for(String x : this.valores) {
-                                        String tmpValor = valoresScr.get(x) == null?"":valoresScr.get(x);
-                                        tmpAccion = tmpAccion.replace(x, tmpValor);                                       
-                                }
-                        }
-                }
+                String tmpAccion = getAccion(valoresScr);
                 if(elemento.mustReplaceI()) {
-                        tmpAccion = tmpAccion.replaceAll("::i::", elemento.getI() + "");
+                        tmpAccion = tmpAccion.replace("::i::", elemento.getI() + "");
                 }
-                return tmpAccion == null?"":tmpAccion;
+                return tmpAccion;
         }
         
         /**
@@ -337,7 +330,7 @@ public class GatorAppButton {
 	 * @return A string an action for the button, this is different of button's actions.
 	 */
         public String getAccion() {
-                return this.accion == null?"":this.accion;
+                return this.accion == null ? "" : ScreenActions.resolve(this.accion);
         }
 
 	/**

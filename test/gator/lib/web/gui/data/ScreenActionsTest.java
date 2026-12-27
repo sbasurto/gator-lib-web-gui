@@ -1,5 +1,7 @@
 package gator.lib.web.gui.data;
 
+import com.google.gson.Gson;
+import gator.lib.web.gui.GatorAppButton;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.HexFormat;
@@ -7,6 +9,29 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ScreenActionsTest {
+    @Test void uploadDialogButtonsResolveCatalogActionsBeforeRendering() {
+        var modal = new Gson().fromJson("""
+            {"botonesDerecha":[
+                {"id":"btnSubeArchivos","accion":"@gator/uploadFiles-a66e57c3d5fb237f"},
+                {"id":"btnCierrame","accion":"@gator/modal-ba0edcf90909039f"}
+            ]}
+            """, GatorModalData.class);
+        var buttons = modal.getRightButtons();
+        assertEquals("uploadFiles();", buttons.getFirst().getAccion(modal.getValores()));
+        assertEquals("$('#modalUploadForm').modal('hide');", buttons.getLast().getAccion(modal.getValores()));
+    }
+
+    @Test void buttonResolvesRowsAndRejectsUnknownActions() {
+        var button = new GatorAppButton("Presentaciones", "presentaciones", "", "btn");
+        var row = new GatorElementData();
+        row.setReplaceI(true);
+        row.setI(5);
+        button.setAccion("@gator/gatorPresentacionesCargar-88b4bd1b98898160#::i::");
+        assertEquals("gatorPresentacionesCargar(5, 'surtido', 'venta');", button.getAccion(new HashMap<>(), row));
+        button.setAccion("@gator/no-such-action");
+        assertThrows(IllegalArgumentException.class, () -> button.getAccion());
+    }
+
     @Test void resolvesCatalogAndPreservesRowAndLegacyValues() {
         String id = "@gator/gatorPresentacionesCargar-88b4bd1b98898160#";
         var el = new GatorElementData();

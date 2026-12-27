@@ -11,7 +11,8 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-final class ScreenActions {
+public final class ScreenActions {
+    private ScreenActions() {}
     private static final Gson JSON = new Gson();
     private static final Pattern COMMAND = Pattern.compile("@gator/([a-z]+):([0-9a-f]+)@");
 
@@ -29,7 +30,7 @@ final class ScreenActions {
         }
     }
 
-    static String resolve(String value) {
+    public static String resolve(String value) {
         if (value == null || !value.startsWith("@gator/")) return value;
         int pos = value.indexOf('#');
         String id = pos < 0 ? value : value.substring(0, pos) + "#::i::";
