@@ -85,6 +85,8 @@
         removed:tr('eliminó una partida','removed an item'),saved:tr('guardó cambios en este documento','saved changes to this document'),
         updated:tr('actualizó este documento','updated this document'),confirmed:tr('confirmó este documento','confirmed this document'),
         cancelled:tr('canceló este documento','cancelled this document'),deleted:tr('eliminó este registro','deleted this record'),
+        attached:tr('adjuntó archivos al documento','attached files to the document'),
+        detached:tr('eliminó un archivo adjunto','removed an attachment'),
         authorized:tr('autorizó la operación','authorized the operation'),
         authorization:tr('solicitó autorización. Revisa la solicitud en el canal de autorización elegido','requested authorization. Review the request in the selected authorization channel'),
         continue:tr('Continuar editando','Continue editing'),refresh:tr('Actualizar','Refresh'),review:tr('Ver actividad','View activity'),
@@ -117,8 +119,8 @@
         if(dirty)active?.querySelector('.gse-refresh')?.remove();
     }
     function display() {
-        clearTimeout(timer);
         if(active || !queue.length)return;
+        clearTimeout(timer);
         if(document.hidden || document.querySelector('.swal2-container,.modal.show,dialog[open]:not(#editor,#task-drawer)')) {
             timer=setTimeout(display,400);return;
         }
@@ -134,6 +136,9 @@
         const actions=node('div','actions');
         dialog.append(title,node('p','copy',text));
         if(pending())dialog.append(node('p','pending',tr('Tienes cambios pendientes. Se conservará tu captura.','You have unsaved changes. Your edits will be kept.')));
+        else if(rule.actions.includes('refresh') && script.dataset.refresh==='true')
+            dialog.append(node('p','hint',tr('Actualizar recarga los datos guardados. Las cantidades no se suman.',
+                'Refresh reloads saved data. Quantities are not added together.')));
         const finish=action=>{
             if(dialog!==active)return;
             if(action==='refresh' && pending())return;
@@ -205,7 +210,10 @@
         emit('opened',{shared:!!next});
         if(!next)return;
         ticket=next;root=container;
-        (container===document?document.body:container).append(area);
+        const host=container===document?document.body:container;
+        const header=host.querySelector('.gator-detail-window-bar,.capture-window-bar,:scope > .dialog-head');
+        if(header)header.after(area);
+        else host.prepend(area);
         dirty=!!pending();
         bus.join(ticket,{subscribe:()=>send('subscribe',{editing:dirty}),receive});
     }

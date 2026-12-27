@@ -1,4 +1,6 @@
 [
+  {"type":"attached","mode":"interactive","priority":3,"seconds":120,"ack":true,"required":false,"actions":["review","continue","refresh"],"audience":"document"},
+  {"type":"detached","mode":"interactive","priority":3,"seconds":120,"ack":true,"required":false,"actions":["review","continue","refresh"],"audience":"document"},
   {"type":"added","mode":"info","priority":1,"seconds":10,"ack":false,"required":false,"actions":[],"audience":"document"},
   {"type":"changed","mode":"info","priority":1,"seconds":10,"ack":false,"required":false,"actions":[],"audience":"document"},
   {"type":"removed","mode":"warning","priority":2,"seconds":15,"ack":true,"required":false,"actions":[],"audience":"document"},

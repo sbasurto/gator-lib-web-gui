@@ -21,7 +21,12 @@ public final class ScreenEvents extends HttpServlet {
     private static final int LEASE = 75000;
     public record Room(String database, String application, String account, String warehouse,
                        String screen, String document) {}
-    public record View(Room room, String user, String profile, Set<String> groups, Predicate<HttpSession> valid) {}
+    public record View(Room room, String user, String profile, Set<String> groups, Predicate<HttpSession> valid,
+                       Set<String> documentFields, String attachmentTable, String attachmentField) {
+        public View(Room room, String user, String profile, Set<String> groups, Predicate<HttpSession> valid) {
+            this(room,user,profile,groups,valid,Set.of(),null,null);
+        }
+    }
     public record Rule(String type, String mode, int priority, int seconds, boolean ack,
                        boolean required, List<String> actions, String audience) {}
     record Event(String id, Room room, String source, String user, String op, String target,

@@ -1,8 +1,9 @@
 .gse-status,.gse-dialog{font:normal 14px/1.45 system-ui,sans-serif;color:#102e48;overflow-wrap:anywhere}
-.gse-status{position:fixed;z-index:1040;right:12px;bottom:12px;max-width:min(380px,90vw);pointer-events:none}
-.gse-presence:not(:empty),.gse-toast:not(:empty){margin-top:6px;padding:9px 14px;border-radius:8px;background:#eef8ff;border:1px solid #8ec7e3;box-shadow:0 4px 15px #102e4820}
-.gse-presence{max-height:20vh;overflow:auto}
-.gse-editing{font-weight:650}
+.gse-status{box-sizing:border-box;flex:none;grid-column:1/-1;min-width:0;width:100%;max-height:20dvh;overflow:auto;font-size:13px;background:#eef7fd;border-bottom:1px solid #cadfec}
+.gse-status:has(>.gse-presence:empty + .gse-toast:empty){display:none}
+.gse-presence:not(:empty){display:flex;flex-wrap:wrap;gap:4px 22px;padding:6px 16px}
+.gse-toast:not(:empty){padding:6px 16px}
+.gse-editing{font-weight:650;color:#734800}
 .gse-editing::before,.gse-reading::before{content:"";display:inline-block;background:#bf7600;border-radius:50%;width:8px;height:8px;margin-right:8px}
 .gse-reading::before{background:#138261}
 .gse-toast[data-mode=warning]:not(:empty),.gse-dialog .gse-pending{background:#fff5d4;color:#664809}
