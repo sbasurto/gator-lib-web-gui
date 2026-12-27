@@ -1,5 +1,5 @@
 {
-  "pool": "function(id){pushButton('reportesLink'+id);}",
+  "pool": "function(id){if(typeof gatorOpenPool==='function')gatorOpenPool(id);else pushButton('reportesLink'+id);}",
   "choose": "function(id,options,search){$('#toChoose').val(options);$(document.getElementById(id+'Search')).val(searchOnIframes(search).value);pushButton('reportesLink'+id);}",
   "menu": "function(id,screen){$(document.getElementById(id)).on('click',function(){gappMenu.getSubmenu({screen:screen});});}",
   "system": "function(id,path,config){$(document.getElementById('db'+id)).on('click',function(){openSystem({db_context_path:path,db_conf_file2:config});});}",

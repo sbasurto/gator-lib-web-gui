@@ -27,6 +27,8 @@ class ScreenActionsTest {
         el.setTag("script");
         el.setLabel("@gator/production:5b5d@");
         assertTrue(el.getLabel(null).contains("produccionInicializar()"));
+        assertTrue(script.contains("gatorOpenPool(id)"));
+        assertTrue(script.contains("pushButton('reportesLink'+id)"));
         assertFalse(script.contains("</script>"));
         assertTrue(script.contains("$1"));
         assertTrue(script.contains("ab-1"));

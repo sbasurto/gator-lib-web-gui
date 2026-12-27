@@ -644,29 +644,18 @@ public class GatorElementData {
          * @return  Element's actions as string key="value";
          */
         public String getActions(HashMap<String, String> valoresScr) {
-                String tmp = "";
-                String comilla = "\"";
-                Pattern comillasPat = Pattern.compile("\"");
-		Iterator it = actions().iterator();
-		while(it.hasNext()) {
-                        HashMap<String,String> attr = (HashMap<String,String>) it.next();
-                        Iterator it0 = attr.entrySet().iterator();
-                        while(it0.hasNext()) {
-                                Map.Entry pairs = (Map.Entry) it0.next();
-                                String valor = replaceValue((String) pairs.getValue(), valoresScr);
-                                gappLogger.logIt("GatorElementData.getActions:", "Valor:" + pairs.getValue(), "Gator Apps", "GUI Elemento", 1000);
-                                gappLogger.logIt("GatorElementData.getActions:", "GatorElementData.getActions: Reemplazar i: " + replaceI , "Gator Apps", "GUI Elemento", 1000);
-                                if(comillasPat.matcher(valor).find()) {
-                                    comilla = "'";
-                                } 
-                                if(replaceI) {
-                                        tmp += pairs.getKey() + "=" + comilla + valor.replaceAll("::i::", getI() + "") + comilla + " ";
-                                } else {
-                                        tmp += pairs.getKey() + "=" + comilla + valor + comilla + " ";
-                                }
+                StringBuilder tmp = new StringBuilder();
+                String quote = "\"";
+                for (var attrs : actions()) {
+                        for (var pair : attrs.entrySet()) {
+                                String value = replaceValue(pair.getValue(), valoresScr);
+                                if (value.indexOf('"') >= 0) quote = "'";
+                                if (replaceI) value = value.replace("::i::", String.valueOf(getI()));
+                                if (!tmp.isEmpty()) tmp.append(' ');
+                                tmp.append(pair.getKey()).append('=').append(quote).append(value).append(quote);
                         }
-		}
-		return tmp.replaceAll("[\\s]*$", "");
+                }
+                return tmp.toString();
         }
         /**
          * Allows to retrieve the actions of element as hash map.
@@ -1386,22 +1375,22 @@ public class GatorElementData {
 				finalElement = "<div class=\"text-center\"><" + elemento.getTag();                            
 				finalElement += inId;                            
 				finalElement += clase;
-				finalElement += " " + elemento.getActions(screenData.getValores()).replaceAll("::context_path::", contextPath) + " /></div>";
+				finalElement += " " + elemento.getActions(screenData.getValores()).replace("::context_path::", contextPath) + " /></div>";
 			} else if(elemento.getTag().equals("imgclean")) {
 				finalElement = "<img";                            
 				finalElement += inId;                            
 				finalElement += clase;
-				finalElement += " " + elemento.getActions(screenData.getValores()).replaceAll("::context_path::", contextPath) + " />";
+				finalElement += " " + elemento.getActions(screenData.getValores()).replace("::context_path::", contextPath) + " />";
 			} else if(elemento.getTag().equals("meta")) {
 				finalElement = "<meta";                            
 				finalElement += inId;                            
 				finalElement += clase;
-				finalElement += " " + elemento.getActions(screenData.getValores()).replaceAll("::context_path::", contextPath) + " />";
+				finalElement += " " + elemento.getActions(screenData.getValores()).replace("::context_path::", contextPath) + " />";
 			} else if(elemento.getTag().equals("hr")) {
 				finalElement = "<hr";                            
 				finalElement += inId;                            
 				finalElement += clase;
-				finalElement += " " + elemento.getActions(screenData.getValores()).replaceAll("::context_path::", contextPath) + " />";
+				finalElement += " " + elemento.getActions(screenData.getValores()).replace("::context_path::", contextPath) + " />";
 			} else if (elemento.getTag().equals("input")) {
 	                        finalElement = "<" + elemento.getTag();
 	                        finalElement += inId;
@@ -1414,14 +1403,10 @@ public class GatorElementData {
                                 gappLogger.logIt("buildGeneric", "VALORES(<=====)", "Gator Apps", "GUI Elemento", 1000);
                                 gappLogger.logIt("buildGeneric", "VALORES(=====)", "Gator Apps", "GUI Elemento", 1000);
                                 gappLogger.logIt("buildGeneric", "VALORES(=====>)", "Gator Apps", "GUI Elemento", 1000);                                
-                                gappLogger.logIt("buildGeneric", "", "Gator Apps", "GUI Elemento", 1000);
-                                gappLogger.logIt("buildGeneric", "", "Gator Apps", "GUI Elemento", 1000);
 	                        finalElement += " value='" + elemento.getRealValue(screenData.getValue(elemento.getValue()).replaceAll("'","&#39;")) + "' ";                        
 				finalElement += clase;
                                 finalElement += placeHolderIn;
-                                gappLogger.logIt("buildGeneric", "ACCIONES(Input): " + inId , "Gator Apps", "GUI Elemento", 1000);
-                                gappLogger.logIt("buildGeneric", "ACCIONES(Input): " + elemento.getActions(screenData.getValores()).replaceAll("::context_path::", contextPath) , "Gator Apps", "GUI Elemento", 1000);
-				finalElement += " " + elemento.getActions(screenData.getValores()).replaceAll("::context_path::", contextPath) + " />";
+				finalElement += " " + elemento.getActions(screenData.getValores()).replace("::context_path::", contextPath) + " />";
 	                } else if (elemento.getTag().equals("select")) {
                                 finalElement = "<" + elemento.getTag();
                                 finalElement += inId;
@@ -1429,7 +1414,7 @@ public class GatorElementData {
                                 finalElement += requerido;                                                
                                 finalElement += clase;
                                 finalElement += placeHolderIn;
-                                finalElement += " " + elemento.getActions(screenData.getValores()).replaceAll("::context_path::", contextPath) + " >";
+                                finalElement += " " + elemento.getActions(screenData.getValores()).replace("::context_path::", contextPath) + " >";
                                 translator.setI18n(i18n);                
                                 for(GatorAppOption opcion: elemento.getOptions()) {
                                         finalElement += "<option value=\"" + opcion.getValue() + "\" " + (elemento.amISelected(opcion.getValue())?"selected":"") + " " + opcion.getFormatedData() + ">" + translator.getGenericTranslate(opcion.getKey(), opcion.getPlural(), opcion.getKeyContext()) + "</option>";                                        
@@ -1444,8 +1429,7 @@ public class GatorElementData {
                                 finalElement += placeHolderIn;
                                 //System.out.println("Aqui estoy  (" + elemento.getParentCreaEnServidor() + ")");
                                 gappLogger.logIt("buildGeneric:InId", inId , "Gator Apps", "GUI Elemento", 1000);
-                                gappLogger.logIt("buildGeneric", "ACCIONES(tag): " + elemento.getActions(screenData.getValores()).replaceAll("::context_path::", contextPath) , "Gator Apps", "GUI Elemento", 1000);
-				finalElement += " " + elemento.getActions(screenData.getValores()).replaceAll("::context_path::", contextPath) + " >";
+				finalElement += " " + elemento.getActions(screenData.getValores()).replace("::context_path::", contextPath) + " >";
 				if(!elemento.getElementsAntes().isEmpty()) {
 					for(GatorElementData childEl: elemento.getElementsAntes()){
                                                 childEl.setParentCreaEnServidor(elemento.getParentCreaEnServidor());
@@ -1528,23 +1512,23 @@ public class GatorElementData {
                         finalElement += "<" + elemento.getTag();
                         finalElement += inId;
 			finalElement += clase;
-			finalElement += " " + elemento.getActions(screenData.getValores()).replaceAll("::context_path::", contextPath) + " />";
+			finalElement += " " + elemento.getActions(screenData.getValores()).replace("::context_path::", contextPath) + " />";
                         finalElement += "</div>";
 		} else if(elemento.getTag().equals("imgclean")) {
                         finalElement = "<img";
                         finalElement += inId;
 			finalElement += clase;
-			finalElement += " " + elemento.getActions(screenData.getValores()).replaceAll("::context_path::", contextPath) + " />";
+			finalElement += " " + elemento.getActions(screenData.getValores()).replace("::context_path::", contextPath) + " />";
 		} else if(elemento.getTag().equals("meta")) {
                         finalElement = "<meta";
                         finalElement += inId;
 			finalElement += clase;
-			finalElement += " " + elemento.getActions(screenData.getValores()).replaceAll("::context_path::", contextPath) + " />";
+			finalElement += " " + elemento.getActions(screenData.getValores()).replace("::context_path::", contextPath) + " />";
 		} else if(elemento.getTag().equals("hr")) {
                         finalElement = "<hr";
                         finalElement += inId;
 			finalElement += clase;
-			finalElement += " " + elemento.getActions(screenData.getValores()).replaceAll("::context_path::", contextPath) + " />";
+			finalElement += " " + elemento.getActions(screenData.getValores()).replace("::context_path::", contextPath) + " />";
 		}else if (elemento.getTag().equals("input")) {
                         finalElement = "<" + elemento.getTag();
                         finalElement += inId;
@@ -1553,7 +1537,7 @@ public class GatorElementData {
                         finalElement += requerido;                                                
 			finalElement += clase;
                         finalElement += placeHolderIn;
-			finalElement += " " + elemento.getActions(screenData.getValores()).replaceAll("::context_path::", contextPath) + " />";
+			finalElement += " " + elemento.getActions(screenData.getValores()).replace("::context_path::", contextPath) + " />";
                 } else if (elemento.getTag().equals("select")) {                        
                         finalElement = "<" + elemento.getTag();
                         finalElement += inId;
@@ -1561,7 +1545,7 @@ public class GatorElementData {
                         finalElement += requerido;                                                
 			finalElement += clase;
                         finalElement += placeHolderIn;
-			finalElement += " " + elemento.getActions(screenData.getValores()).replaceAll("::context_path::", contextPath) + " >";
+			finalElement += " " + elemento.getActions(screenData.getValores()).replace("::context_path::", contextPath) + " >";
                         for(GatorAppOption opcion: elemento.getOptions()) {									
                                 finalElement += "<option value=\"" + opcion.getValue() + "\" " + (elemento.amISelected(opcion.getValue())?"selected":"") + " " + opcion.getFormatedData() + " >" + i18n.tr(opcion.getKey()) + "</option>";				
 			}
@@ -1573,7 +1557,7 @@ public class GatorElementData {
 			finalElement += clase;
                         finalElement += novalidate;
                         finalElement += placeHolderIn;
-			finalElement += " " + elemento.getActions(screenData.getValores()).replaceAll("::context_path::", contextPath) + " >";
+			finalElement += " " + elemento.getActions(screenData.getValores()).replace("::context_path::", contextPath) + " >";
 			if(!elemento.getElementsAntes().isEmpty()) {
 				for(GatorElementData childEl: elemento.getElementsAntes()){
 					finalElement += buildGeneric2(screenData, childEl, i18n, contextPath, isAuthenticated);
