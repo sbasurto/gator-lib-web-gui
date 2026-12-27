@@ -51,3 +51,10 @@ tasks.named('processResources') {
         include 'js/sweetalert2.all.min.js', 'css2/sweetalert2.min.css'
     }
 }
+
+sourceSets.main.resources.srcDir 'resources'
+dependencies {
+    // Provided by Tomcat 11. No embedded container in the library.
+    compileOnly 'org.apache.tomcat.embed:tomcat-embed-websocket:11.0.22'
+    implementation 'org.postgresql:postgresql:42.7.7'
+}

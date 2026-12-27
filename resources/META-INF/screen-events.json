@@ -1,0 +1,12 @@
+[
+  {"type":"added","mode":"info","priority":1,"seconds":10,"ack":false,"required":false,"actions":[],"audience":"document"},
+  {"type":"changed","mode":"info","priority":1,"seconds":10,"ack":false,"required":false,"actions":[],"audience":"document"},
+  {"type":"removed","mode":"warning","priority":2,"seconds":15,"ack":true,"required":false,"actions":[],"audience":"document"},
+  {"type":"updated","mode":"warning","priority":2,"seconds":15,"ack":true,"required":false,"actions":[],"audience":"document"},
+  {"type":"saved","mode":"interactive","priority":3,"seconds":120,"ack":true,"required":false,"actions":["review","continue","refresh"],"audience":"document"},
+  {"type":"authorized","mode":"interactive","priority":3,"seconds":90,"ack":true,"required":false,"actions":["review","continue"],"audience":"document"},
+  {"type":"confirmed","mode":"interactive","priority":3,"seconds":90,"ack":true,"required":false,"actions":["review","continue","refresh"],"audience":"document"},
+  {"type":"authorization","mode":"authorization","priority":4,"seconds":60,"ack":true,"required":true,"actions":["acknowledge"],"audience":"document"},
+  {"type":"cancelled","mode":"critical","priority":5,"seconds":180,"ack":true,"required":true,"actions":["acknowledge"],"audience":"document"},
+  {"type":"deleted","mode":"critical","priority":5,"seconds":180,"ack":true,"required":true,"actions":["acknowledge"],"audience":"document"}
+]

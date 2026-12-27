@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-fragment xmlns="https://jakarta.ee/xml/ns/jakartaee" version="6.1">
+    <name>GatorScreenEvents</name>
+    <servlet>
+        <servlet-name>GatorScreenEvents</servlet-name>
+        <servlet-class>gator.lib.web.gui.ScreenEvents</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>GatorScreenEvents</servlet-name>
+        <url-pattern>/api/v1/screen-events</url-pattern>
+    </servlet-mapping>
+</web-fragment>
